@@ -5,13 +5,13 @@ const ImageKit = require("@imagekit/nodejs");
 const { toFile } = require("@imagekit/nodejs");
 const jwt = require("jsonwebtoken");
 const postmodel = require("../models/post.model");
+const likemodel = require("../models/like.model");
 
 const imagekit = new ImageKit({
   privateKey: process.env.IMAGEKIT_PRIVATE_KEY,
 });
 
 async function createpostcontroller(req, res) {
-  
   const file = await imagekit.files.upload({
     file: await toFile(Buffer.from(req.file.buffer), "file"),
     fileName: "Test",
@@ -31,47 +31,70 @@ async function createpostcontroller(req, res) {
 }
 
 async function getpostcontroller(req, res) {
- 
-  const userid = req.user.id
+  const userid = req.user.id;
 
   const post = await postmodel.find({
-    user:userid
-  })
+    user: userid,
+  });
 
   res.status(200).json({
-    message:"post fetched scussesful",
-    post
-  })
+    message: "post fetched scussesful",
+    post,
+  });
 }
 
-async function getpostdetailscontroller(req,res) {
-  
-const userid = req.user.id
-const postid = req.params.postid
+async function getpostdetailscontroller(req, res) {
+  const userid = req.user.id;
+  const postid = req.params.postid;
 
-const post = await postmodel.findById(postid)
-if(!post){
-  return res.status(404).json({
-    message:"post not found "
-  })
+  const post = await postmodel.findById(postid);
+  if (!post) {
+    return res.status(404).json({
+      message: "post not found ",
+    });
+  }
+
+  const isvaliduser = post.user.toString === userid.toString;
+
+  if (!isvaliduser)
+    return res.status(403).json({
+      message: "forbidden contant  ",
+    });
+
+  return res.status(201).json({
+    message: "post fetched ",
+    post,
+  });
 }
+//localhost:3000/api/posts/like/1234567890
+async function likepostcontroller(req, res) {
+  const username = req.user.username;
+  const postid = req.params.postid;
 
-const isvaliduser = post.user.toString === userid.toString;
+  const post = await postmodel.findById(postid);
 
-if(!isvaliduser)
-return res.status(403).json({
-  message:"forbidden contant  "
-})
+  if (!post) {
+    return res.status(404).json({
+      message: "post not found",
+    });
+  }
 
-return res.status(201).json({
-  message:"post fetched ",
-  post
-})
+  const like = await likeModel.create({
+    post: postid,
+    user: username,
+  });
+
+
+
+  res.status(200).json({
+    message: "post liked successfully",
+    like,
+  });
 }
-
 
 module.exports = {
   createpostcontroller,
   getpostcontroller,
   getpostdetailscontroller,
+  likepostcontroller,
 };

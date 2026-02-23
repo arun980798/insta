@@ -8,6 +8,15 @@ const followschema = new mongoose.Schema(
     followee: {
       type:"String",
     },
+    status: {
+      type: String,
+       default: "accepted",
+      enum:{
+        values:["pending","accepted","rejected"],
+        message:"status can only be pending , accepted or rejected"
+      }
+     
+    },
   },
   {
     timestamp: true,

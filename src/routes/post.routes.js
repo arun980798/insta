@@ -1,18 +1,16 @@
-const express = require("express")
+const express = require("express");
 const postrouter = express.Router();
-const postcontroller = require("../controllers/post.controllers")
-const multer = require("multer")
-const uplode = multer({storage:multer.memoryStorage()})
-const identifyuser = require("../middlewares/auth.middleware")
+const postcontroller = require("../controllers/post.controllers");
+const multer = require("multer");
+const uplode = multer({ storage: multer.memoryStorage() });
+const identifyuser = require("../middlewares/auth.middleware");
 
+postrouter.post("/",uplode.single("imgurl"),identifyuser,postcontroller.createpostcontroller,);
 
-postrouter.post("/",uplode.single("imgurl"),identifyuser,postcontroller.createpostcontroller)
+postrouter.get("/", identifyuser, postcontroller.getpostcontroller);
 
+postrouter.get("/details/:postid",identifyuser,postcontroller.getpostdetailscontroller,);
 
-// user request kare or usko uske sare post mil jye 
+postrouter.post("/like/:postid",identifyuser,postcontroller.likepostcontroller,);
 
-postrouter.get("/" ,identifyuser,postcontroller.getpostcontroller)
-
-postrouter.get("/details/:postid" ,identifyuser ,postcontroller.getpostdetailscontroller)
-
-module.exports = postrouter ; 
+module.exports = postrouter;
