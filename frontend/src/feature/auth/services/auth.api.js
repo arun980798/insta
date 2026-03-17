@@ -14,7 +14,7 @@ export async function login(username, password) {
 
     return response.data
 }
-//login function 
+//rigster function 
 export async function register(username, email, password) {
     const response = await api.post('/register', {
         username, email, password
