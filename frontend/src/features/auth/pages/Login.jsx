@@ -2,27 +2,26 @@ import { useState } from "react";
 import "../style/form.scss";
 import axios from "axios";
 import { Link } from "react-router";
+import { useAuth } from "../hooks/userauth";
+import { useNavigate } from "react-router";
+
 export const Login = () => {
+  const { user, loading, userlogin } = useAuth();
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
 
-  function handleSubmit(e) {
+  async function handleSubmit(e) {
     e.preventDefault();
-
-    axios
-      .post(
-        "http://localhost:3000/api/auth/login",
-        {
-          username,
-          password,
-        },
-        { withCredentials: true },
-      )
-      .then((res) => {
-        console.log(res.data);
-      });
+    await userlogin(username, password);
   }
 
+  if (loading) {
+    return (
+      <main>
+        <h1>Loading.....</h1>
+      </main>
+    );
+  }
   return (
     <>
       <main>
