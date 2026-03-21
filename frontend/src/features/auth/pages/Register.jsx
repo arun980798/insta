@@ -21,7 +21,7 @@ const{handleRegister,loading}=useAuth()
       console.log(res)
     }
 )
- navigate('/') 
+  navigate('/') 
 
   }
 
@@ -36,6 +36,7 @@ const{handleRegister,loading}=useAuth()
           <h1>register</h1>
           <form onSubmit={handleSubmit}>
             <input
+            required
               onInput={(e) => {
                 setUsername(e.target.value);
               }}
@@ -44,6 +45,7 @@ const{handleRegister,loading}=useAuth()
               placeholder="enter username "
             />
             <input
+            required
               type="text"
               onInput={(e) => {
                 setEmail(e.target.value);
@@ -52,6 +54,7 @@ const{handleRegister,loading}=useAuth()
               placeholder="enter email"
             />
             <input
+            required
               type="password"
               onInput={(e) => {
                 setPassword(e.target.value);

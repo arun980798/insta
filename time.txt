@@ -21,3 +21,7 @@ day 107
 
 day 108 done 
 
+109 42min 
+
+clss 109 done
+

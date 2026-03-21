@@ -29,6 +29,7 @@ export const Login = () => {
           <h1>saze.socal</h1>
           <form onSubmit={handleSubmit}>
             <input
+            required
               onInput={(e) => {
                 setUsername(e.target.value);
               }}
@@ -37,6 +38,7 @@ export const Login = () => {
               placeholder="enter username or email"
             />
             <input
+            required
               onInput={(e) => {
                 setPassword(e.target.value);
               }}
